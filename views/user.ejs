@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <%- include("partials/header") %>
+
+<section class="post">
+    <header class="major">
+        <h2>Felhasználói fiók</h2>
+        <p>Bejelentkezve: <strong><%= user ? user.username : "" %></strong></p>
+    </header>
+
+    <% if (typeof message !== "undefined" && message) { %>
+        <div class="box">
+            <p><%= message %></p>
+        </div>
+    <% } %>
+
+    <ul class="actions">
+        <li><a href="/uzenetek" class="button primary">Üzenetek</a></li>
+        <li><a href="/kapcsolat" class="button">Kapcsolat</a></li>
+        <li><a href="/" class="button">Főoldal</a></li>
+    </ul>
+</section>
+
+<%- include("partials/footer") %>
+</body>
+</html>
