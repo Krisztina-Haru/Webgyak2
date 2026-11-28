@@ -6,8 +6,15 @@ const MongoStore = require("connect-mongo");
 
 const app = express();
 
+const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URI;
+
+if (!mongoUri) 
+{
+    console.error("Hiányzik a MONGODB_URI a .env fájlban!")
+}
+
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(mongoUri)
   .then(() => console.log("MongoDB csatlakoztatva."))
   .catch((err) => {
     console.error("MongoDB kapcsolódási hiba:", err.message);
@@ -24,7 +31,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
-      mongoUrl: process.env.SESSION_MONGO_URI || process.env.MONGO_URI,
+      mongoUrl: process.env.SESSION_MONGO_URI || mongoUri,
       collectionName: "sessions",
     }),
   })
