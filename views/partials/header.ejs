@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html lang="hu">
+<head>
+    <title>Net Pizzéria</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <noscript><link rel="stylesheet" href="/assets/css/noscript.css" /></noscript>
+</head>
+<body class="is-preload">
+    <div id="wrapper" class="fade-in">
+
+        <header id="header">
+            <a href="/" class="logo">Net Pizzéria</a>
+        </header>
+
+        <nav id="nav">
+            <ul class="links">
+                <li><a href="/">Főoldal</a></li>
+                <li><a href="/adatbazis">Adatbázis</a></li>
+                <li><a href="/kapcsolat">Kapcsolat</a></li>
+                <li><a href="/diagram">Diagram</a></li>
+
+                <% if (user) { %>
+                    <li><a href="/uzenetek">Üzenetek</a></li>
+                    <% if (user.role === "admin") { %>
+                        <li><a href="/crud">CRUD</a></li>
+                    <% } %>
+                    <li><a href="/logout">Kilépés (<%= user.username %>)</a></li>
+                <% } else { %>
+                    <li><a href="/login">Belépés</a></li>
+                    <li><a href="/register">Regisztráció</a></li>
+                <% } %>
+            </ul>
+        </nav>
+
+        <div id="main">
