@@ -1,0 +1,142 @@
+<%- include("partials/header") %>
+
+<div id="main">
+    <article class="post">
+        <header class="major">
+            <span class="date">Adminisztráció</span>
+            <h2>CRUD — Pizzák kezelése</h2>
+            <p>Új pizza felvétele, meglévő adatok módosítása és törlése a <code>pizzak</code> kollekcióban.</p>
+        </header>
+
+        <% if (error) { %>
+            <div class="box" style="border-color: var(--pizza-red);">
+                <p style="margin-bottom: 0; color: var(--pizza-red-dark);"><strong><%= error %></strong></p>
+            </div>
+        <% } %>
+
+        <% if (notice) { %>
+            <div class="box" style="border-color: var(--pizza-green);">
+                <p style="margin-bottom: 0; color: var(--pizza-green);"><strong><%= notice %></strong></p>
+            </div>
+        <% } %>
+
+        <!-- Create / Update űrlap -->
+        <div class="box" style="margin-bottom: 2.5em;">
+            <h3><%= editPizza ? "Pizza módosítása" : "Új pizza hozzáadása" %></h3>
+
+            <form method="POST" action="<%= editPizza ? '/crud/update/' + editPizza._id : '/crud/create' %>">
+                <div class="fields">
+                    <div class="field">
+                        <label for="nev">Pizza neve</label>
+                        <input
+                            type="text"
+                            name="nev"
+                            id="nev"
+                            value="<%= editPizza ? editPizza.nev : '' %>"
+                            placeholder="pl. Sonkás-kukoricás"
+                            required
+                        />
+                    </div>
+
+                    <div class="field">
+                        <label for="kategorianev">Kategória</label>
+                        <select name="kategorianev" id="kategorianev" required>
+                            <option value="">-- Válassz kategóriát --</option>
+                            <% if (kategoriak && kategoriak.length > 0) { %>
+                                <% kategoriak.forEach(kat => { %>
+                                    <option
+                                        value="<%= kat.nev %>"
+                                        <%= editPizza && editPizza.kategorianev === kat.nev ? "selected" : "" %>
+                                    >
+                                        <%= kat.nev %><%= typeof kat.ar === "number" ? " (" + kat.ar.toLocaleString("hu-HU") + " Ft)" : "" %>
+                                    </option>
+                                <% }) %>
+                            <% } %>
+                            <% if (editPizza && editPizza.kategorianev && !(kategoriak || []).some(k => k.nev === editPizza.kategorianev)) { %>
+                                <option value="<%= editPizza.kategorianev %>" selected><%= editPizza.kategorianev %></option>
+                            <% } %>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <input
+                            type="checkbox"
+                            id="vegetarianus"
+                            name="vegetarianus"
+                            <%= editPizza && editPizza.vegetarianus ? "checked" : "" %>
+                        />
+                        <label for="vegetarianus">Vegetáriánus</label>
+                    </div>
+                </div>
+
+                <ul class="actions">
+                    <li>
+                        <button type="submit" class="button primary">
+                            <%= editPizza ? "Módosítás mentése" : "Hozzáadás" %>
+                        </button>
+                    </li>
+                    <% if (editPizza) { %>
+                        <li><a href="/crud" class="button">Mégse</a></li>
+                    <% } %>
+                </ul>
+            </form>
+        </div>
+
+        <!-- Read + Delete táblázat -->
+        <header>
+            <h3>Rögzített pizzák (<%= pizzak ? pizzak.length : 0 %>)</h3>
+        </header>
+
+        <div class="table-wrapper">
+            <table class="alt">
+                <thead>
+                    <tr>
+                        <th>Név</th>
+                        <th>Kategória</th>
+                        <th>Vegetáriánus</th>
+                        <th>Műveletek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (pizzak && pizzak.length > 0) { %>
+                        <% pizzak.forEach(pizza => { %>
+                            <tr>
+                                <td><strong><%= pizza.nev %></strong></td>
+                                <td><%= pizza.kategorianev %></td>
+                                <td><%= pizza.vegetarianus ? "Igen" : "Nem" %></td>
+                                <td>
+                                    <ul class="actions" style="margin-bottom: 0;">
+                                        <li>
+                                            <a href="/crud?edit=<%= pizza._id %>" class="button small">Szerkesztés</a>
+                                        </li>
+                                        <li>
+                                            <form
+                                                method="POST"
+                                                action="/crud/delete/<%= pizza._id %>"
+                                                style="display: inline; margin: 0;"
+                                                onsubmit="return confirm('Biztosan törlöd ezt a pizzát: <%= pizza.nev %>?');"
+                                            >
+                                                <button type="submit" class="button small primary">Törlés</button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4">Még nincs pizza a kollekcióban.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="actions special" style="margin-top: 2em;">
+            <li><a href="/adatbazis" class="button">Adatbázis nézet</a></li>
+            <li><a href="/admin" class="button">Admin vezérlőpult</a></li>
+        </ul>
+    </article>
+</div>
+
+<%- include("partials/footer") %>
