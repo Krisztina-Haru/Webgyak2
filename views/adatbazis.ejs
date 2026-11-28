@@ -2,87 +2,136 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <title>Net Pizzéria — Adatbázis</title>
 </head>
-<body>
-<%- include("partials/header") %>
+<body class="is-preload">
+<div id="wrapper">
+    <%- include("partials/header") %>
 
-<section class="post">
-    <header class="major">
-        <h2>Pizzák kínálata</h2>
-        <p>Összes pizza: <strong><%= pizzak ? pizzak.length : 0 %></strong></p>
-    </header>
+    <div id="main">
+        <article class="post">
+            <header class="major">
+                <span class="date">Net Pizzéria</span>
+                <h2>Adatbázis & Kínálat</h2>
+                <p>A pizzák neve, kategóriája, kategória szerinti ára és az aktuális rendelések áttekintése.</p>
+            </header>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>Pizza neve</th>
-                    <th>Kategória</th>
-                    <th>Ár</th>
-                    <th>Vegetáriánus</th>
-                </tr>
-            </thead>
-            <tbody>
-                <% if (pizzak && pizzak.length > 0) { %>
-                    <% pizzak.forEach(pizza => { %>
+            <!-- Statisztikai összegző sáv -->
+            <div class="row gtr-50 gtr-uniform" style="margin-bottom: 2em;">
+                <div class="col-4 col-12-small">
+                    <div class="box" style="text-align: center; margin-bottom: 0;">
+                        <h3 style="margin-bottom: 0.25em;"><%= pizzak ? pizzak.length : 0 %></h3>
+                        <span>Elérhető pizza</span>
+                    </div>
+                </div>
+                <div class="col-4 col-12-small">
+                    <div class="box" style="text-align: center; margin-bottom: 0;">
+                        <h3 style="margin-bottom: 0.25em;"><%= pizzak ? pizzak.filter(p => p.vegetarianus).length : 0 %></h3>
+                        <span>Vegetáriánus</span>
+                    </div>
+                </div>
+                <div class="col-4 col-12-small">
+                    <div class="box" style="text-align: center; margin-bottom: 0;">
+                        <h3 style="margin-bottom: 0.25em;"><%= rendelesek ? rendelesek.length : 0 %></h3>
+                        <span>Aktív rendelés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pizzák és kategória árak -->
+            <header>
+                <h3>Pizzák és kategória árak</h3>
+                <p>Az árak a kategória besorolás alapján kerülnek megjelenítésre.</p>
+            </header>
+
+            <div class="table-wrapper">
+                <table class="alt">
+                    <thead>
                         <tr>
-                            <td><%= pizza.nev %></td>
-                            <td><%= pizza.kategoria %></td>
-                            <td><%= typeof pizza.ar === "number" ? pizza.ar + " Ft" : pizza.ar %></td>
-                            <td><%= pizza.vegetarianus ? "Igen" : "Nem" %></td>
+                            <th>Pizza neve</th>
+                            <th>Kategória</th>
+                            <th>Ár</th>
+                            <th>Vegetáriánus</th>
                         </tr>
-                    <% }) %>
-                <% } else { %>
-                    <tr>
-                        <td colspan="4">Nincs megjeleníthető pizza az adatbázisban.</td>
-                    </tr>
-                <% } %>
-            </tbody>
-        </table>
+                    </thead>
+                    <tbody>
+                        <% if (pizzak && pizzak.length > 0) { %>
+                            <% pizzak.forEach(pizza => { %>
+                                <tr>
+                                    <td><strong><%= pizza.nev %></strong></td>
+                                    <td><%= pizza.kategoria %></td>
+                                    <td>
+                                        <% if (typeof pizza.ar === "number") { %>
+                                            <strong><%= pizza.ar.toLocaleString("hu-HU") %> Ft</strong>
+                                        <% } else { %>
+                                            <%= pizza.ar %>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (pizza.vegetarianus) { %>
+                                            <span class="button primary small" style="pointer-events: none; height: 2.2em; line-height: 2.2em; padding: 0 1em;">Vega</span>
+                                        <% } else { %>
+                                            <span class="button small" style="pointer-events: none; height: 2.2em; line-height: 2.2em; padding: 0 1em; opacity: 0.7;">Nem</span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="4">Nincs megjeleníthető pizza az adatbázisban.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <hr />
+
+            <!-- Rendelések -->
+            <header>
+                <h3>Rendelések</h3>
+                <p>Felvett és kiszállítás alatt lévő tételek.</p>
+            </header>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Az</th>
+                            <th>Pizza neve</th>
+                            <th>Darab</th>
+                            <th>Felvétel</th>
+                            <th>Kiszállítás</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (rendelesek && rendelesek.length > 0) { %>
+                            <% rendelesek.forEach(r => { %>
+                                <tr>
+                                    <td>#<%= r.az ?? "-" %></td>
+                                    <td><strong><%= r.pizzanev ?? "-" %></strong></td>
+                                    <td><%= r.darab ?? "-" %> db</td>
+                                    <td><%= r.felvetel ?? "-" %></td>
+                                    <td><%= r.kiszallitas ?? "-" %></td>
+                                </tr>
+                            <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="5">Nincs megjeleníthető rendelés az adatbázisban.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <ul class="actions special" style="margin-top: 2em;">
+                <li><a href="/" class="button large">Vissza a főoldalra</a></li>
+            </ul>
+        </article>
     </div>
 
-    <header class="major">
-        <h2>Rendelések</h2>
-        <p>Összes rendelés: <strong><%= rendelesek ? rendelesek.length : 0 %></strong></p>
-    </header>
-
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>Azonosító</th>
-                    <th>Pizza neve</th>
-                    <th>Darab</th>
-                    <th>Felvétel</th>
-                    <th>Kiszállítás</th>
-                </tr>
-            </thead>
-            <tbody>
-                <% if (rendelesek && rendelesek.length > 0) { %>
-                    <% rendelesek.forEach(r => { %>
-                        <tr>
-                            <td><%= r.az ?? "-" %></td>
-                            <td><%= r.pizzanev ?? "-" %></td>
-                            <td><%= r.darab ?? "-" %></td>
-                            <td><%= r.felvetel ?? "-" %></td>
-                            <td><%= r.kiszallitas ?? "-" %></td>
-                        </tr>
-                    <% }) %>
-                <% } else { %>
-                    <tr>
-                        <td colspan="5">Nincs megjeleníthető rendelés az adatbázisban.</td>
-                    </tr>
-                <% } %>
-            </tbody>
-        </table>
-    </div>
-
-    <ul class="actions">
-        <li><a href="/" class="button">Főoldal</a></li>
-    </ul>
-</section>
-
-<%- include("partials/footer") %>
+    <%- include("partials/footer") %>
+</div>
 </body>
 </html>
