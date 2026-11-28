@@ -1,0 +1,22 @@
+<%- include("partials/header") %>
+
+<section class="post">
+    <header class="major">
+        <h2>Admin felület</h2>
+        <p>Bejelentkezve: <strong><%= user ? user.username : "" %></strong></p>
+    </header>
+
+    <% if (typeof message !== "undefined" && message) { %>
+        <div class="box">
+            <p><%= message %></p>
+        </div>
+    <% } %>
+
+    <ul class="actions">
+        <li><a href="/crud" class="button primary">CRUD kezelő</a></li>
+        <li><a href="/uzenetek" class="button">Üzenetek</a></li>
+        <li><a href="/" class="button">Főoldal</a></li>
+    </ul>
+</section>
+
+<%- include("partials/footer") %>
