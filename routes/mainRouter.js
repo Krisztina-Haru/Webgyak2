@@ -1,6 +1,17 @@
 const router = require("express").Router();
 const controller = require("../controllers/mainController");
 
+function isAdmin(req, res, next) {
+    const user = req.session?.user || req.user;
+    if (!user) {
+        return res.redirect("/login");
+    }
+    if (user.role !== "admin") {
+        return res.status(403).send("Hozzáférés megtagadva: csak adminisztrátoroknak.");
+    }
+    next();
+}
+
 isLoggedIn=(req,res,next)=>{
     if(req.session.user){return next();}
     res.redirect("/login");
