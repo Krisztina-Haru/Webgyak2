@@ -121,7 +121,7 @@ exports.kapcsolatPost = async (req, res) => {
 
     try {
         await Message.create({ name, email, subject, message });
-        req.session.contactSuccess = "Köszönjük! Az üzeneted sikeresen elküldtük és elmentettük.";
+        req.session.contactSuccess = "Köszönöm, hogy véleményedet nyílvánítottad az oldallal kapcsaolatban!";
         return res.redirect("/kapcsolat");
     } catch (err) {
         console.error("Üzenet mentési hiba:", err);
