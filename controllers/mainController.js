@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const bcrypt = require("bcrypt");
+const mongoose = require("mongoose");
 
 exports.homeIndex = (req, res) => { res.render("home"); };
 exports.userIndex = (req, res) => { res.render("user"); };
@@ -41,30 +42,31 @@ exports.loginPost = async (req, res) => {
 exports.adatbazisIndex = async (req, res) => {
     try {
         const db = mongoose.connection.db;
+        if (!db) {
+            throw new Error("Nincs aktív MongoDB kapcsolat.");
+        }
 
         const [pizzakRaw, kategoriakRaw, rendelesek] = await Promise.all([
             db.collection("pizzak").find({}).toArray(),
             db.collection("kategoria").find({}).toArray(),
-            db.collection("rendeles").find({}).toArray()
+            db.collection("rendelesek").find({}).toArray()
         ]);
 
-        // Kategória ára
         const arMap = new Map();
-        kategoriakRaw.forEach(kat => {
-            const katNev = (kat.nev || kat.kategorianev || kat.kategoria || "").toString().trim().toLowerCase();
-            if (katNev) {
-                arMap.set(katNev, kat.ar);
+        for (const kat of kategoriakRaw) {
+            if (kat?.nev) {
+                arMap.set(String(kat.nev).trim().toLowerCase(), kat.ar);
             }
-        });
+        }
 
-        // Pizzák összekapcsolása a kategória árával
-        const pizzak = pizzakRaw.map(pizza => {
-            const katNev = (pizza.kategorianev || pizza.kategoria || "").toString().trim();
+        const pizzak = pizzakRaw.map((pizza) => {
+            const katNev = pizza?.kategorianev ? String(pizza.kategorianev).trim() : "";
             const ar = arMap.get(katNev.toLowerCase());
             return {
-                nev: pizza.nev,
+                nev: pizza?.nev ?? "",
                 kategoria: katNev,
-                ar: ar !== undefined ? ar : "Nincs megadva"
+                ar: ar !== undefined ? ar : "Nincs megadva",
+                vegetarianus: pizza?.vegetarianus
             };
         });
 
