@@ -183,6 +183,133 @@ exports.diagramIndex = async (req, res) => {
     }
 };
 
+const { ObjectId } = require("mongodb");
+
+exports.crudIndex = async (req, res) => {
+    try {
+        const db = mongoose.connection.db;
+        if (!db) {
+            throw new Error("Nincs aktív MongoDB kapcsolat.");
+        }
+
+        const [pizzak, kategoriak] = await Promise.all([
+            db.collection("pizzak").find({}).sort({ nev: 1 }).toArray(),
+            db.collection("kategoria").find({}).sort({ nev: 1 }).toArray()
+        ]);
+
+        const editId = req.query.edit || null;
+        let editPizza = null;
+        if (editId && ObjectId.isValid(editId)) {
+            editPizza = await db.collection("pizzak").findOne({ _id: new ObjectId(editId) });
+        }
+
+        const notice = req.session.crudNotice || null;
+        const error = req.session.crudError || null;
+        delete req.session.crudNotice;
+        delete req.session.crudError;
+
+        res.render("crud", {
+            pizzak,
+            kategoriak,
+            editPizza,
+            notice,
+            error
+        });
+    } catch (err) {
+        console.error("CRUD betöltési hiba:", err);
+        res.status(500).send("Internal Server Error");
+    }
+};
+
+exports.crudCreate = async (req, res) => {
+    try {
+        const db = mongoose.connection.db;
+        const nev = (req.body.nev || "").trim();
+        const kategorianev = (req.body.kategorianev || "").trim();
+        const vegetarianus = req.body.vegetarianus === "on" || req.body.vegetarianus === "true";
+
+        if (!nev || !kategorianev) {
+            req.session.crudError = "A pizza neve és a kategória megadása kötelező.";
+            return res.redirect("/crud");
+        }
+
+        await db.collection("pizzak").insertOne({
+            nev,
+            kategorianev,
+            vegetarianus
+        });
+
+        req.session.crudNotice = `Új pizza hozzáadva: ${nev}.`;
+        return res.redirect("/crud");
+    } catch (err) {
+        console.error("CRUD létrehozási hiba:", err);
+        req.session.crudError = "Hiba történt az új pizza mentésekor.";
+        return res.redirect("/crud");
+    }
+};
+
+exports.crudUpdate = async (req, res) => {
+    try {
+        const db = mongoose.connection.db;
+        const { id } = req.params;
+        const nev = (req.body.nev || "").trim();
+        const kategorianev = (req.body.kategorianev || "").trim();
+        const vegetarianus = req.body.vegetarianus === "on" || req.body.vegetarianus === "true";
+
+        if (!ObjectId.isValid(id)) {
+            req.session.crudError = "Érvénytelen azonosító.";
+            return res.redirect("/crud");
+        }
+
+        if (!nev || !kategorianev) {
+            req.session.crudError = "A pizza neve és a kategória nem lehet üres.";
+            return res.redirect(`/crud?edit=${id}`);
+        }
+
+        const result = await db.collection("pizzak").updateOne(
+            { _id: new ObjectId(id) },
+            { $set: { nev, kategorianev, vegetarianus } }
+        );
+
+        if (result.matchedCount === 0) {
+            req.session.crudError = "A módosítandó pizza nem található.";
+            return res.redirect("/crud");
+        }
+
+        req.session.crudNotice = `Pizza frissítve: ${nev}.`;
+        return res.redirect("/crud");
+    } catch (err) {
+        console.error("CRUD módosítási hiba:", err);
+        req.session.crudError = "Hiba történt a módosítás mentésekor.";
+        return res.redirect("/crud");
+    }
+};
+
+exports.crudDelete = async (req, res) => {
+    try {
+        const db = mongoose.connection.db;
+        const { id } = req.params;
+
+        if (!ObjectId.isValid(id)) {
+            req.session.crudError = "Érvénytelen azonosító.";
+            return res.redirect("/crud");
+        }
+
+        const result = await db.collection("pizzak").deleteOne({ _id: new ObjectId(id) });
+        if (result.deletedCount === 0) {
+            req.session.crudError = "A törlendő pizza nem található.";
+            return res.redirect("/crud");
+        }
+
+        req.session.crudNotice = "A pizza sikeresen törölve lett.";
+        return res.redirect("/crud");
+    } catch (err) {
+        console.error("CRUD törlési hiba:", err);
+        req.session.crudError = "Hiba történt a törlés során.";
+        return res.redirect("/crud");
+    }
+};
+
 exports.logout = (req, res) => {
     req.session.destroy(() => { res.redirect("/"); });
 };
