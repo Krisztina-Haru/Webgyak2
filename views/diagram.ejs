@@ -71,8 +71,8 @@
         const ctx = document.getElementById("pizzaChart");
         if (!ctx) return;
 
-        const labels = <%- JSON.stringify(labels || []) %>;
-        const values = <%- JSON.stringify(values || []) %>;
+        const labels = '<%- JSON.stringify(labels || []) %>';
+        const values = '<%- JSON.stringify(values || []) %>';
 
         const palette = [
             "rgba(185, 43, 39, 0.82)",
