@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+
+<div id="main">
+    <article class="post">
+        <header class="major">
+            <span class="date">Net Pizzéria</span>
+            <h2>Kapcsolat</h2>
+            <p>Írj üzenetet az oldal tulajdonosának — minden üzenetet elmentünk az adatbázisba.</p>
+        </header>
+
+        <% if (error) { %>
+            <div class="box" style="border-color: var(--pizza-red);">
+                <p style="margin-bottom: 0; color: var(--pizza-red-dark);"><strong><%= error %></strong></p>
+            </div>
+        <% } %>
+
+        <% if (success) { %>
+            <div class="box" style="border-color: var(--pizza-green);">
+                <p style="margin-bottom: 0; color: var(--pizza-green);"><strong><%= success %></strong></p>
+            </div>
+        <% } %>
+
+        <form method="POST" action="/kapcsolat">
+            <div class="fields">
+                <div class="field">
+                    <label for="name">Név</label>
+                    <input type="text" name="name" id="name" value="<%= formData.name || '' %>" placeholder="Teljes neved" required />
+                </div>
+                <div class="field">
+                    <label for="email">E-mail cím</label>
+                    <input type="email" name="email" id="email" value="<%= formData.email || '' %>" placeholder="pelda@email.hu" required />
+                </div>
+                <div class="field">
+                    <label for="subject">Tárgy</label>
+                    <input type="text" name="subject" id="subject" value="<%= formData.subject || '' %>" placeholder="Miben segíthetünk?" required />
+                </div>
+                <div class="field">
+                    <label for="message">Üzenet</label>
+                    <textarea name="message" id="message" rows="5" placeholder="Írd le az üzeneted..." required><%= formData.message || '' %></textarea>
+                </div>
+            </div>
+            <ul class="actions special">
+                <li><button type="submit" class="button primary large">Üzenet küldése</button></li>
+                <li><a href="/" class="button large">Főoldal</a></li>
+            </ul>
+        </form>
+    </article>
+</div>
+
+<%- include("partials/footer") %>
