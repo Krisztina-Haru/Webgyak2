@@ -15,7 +15,7 @@ exports.registerPost = async (req, res) => {
     }
     const hash = await bcrypt.hash(req.body.password, 10);
     await User.create({ username: req.body.username, password: hash, role: "user" });
-    req.session.message = "Successful registration! You can log in.";
+    req.session.message = "Sikeres regisztráció!";
     res.redirect("/login");
 };
 
