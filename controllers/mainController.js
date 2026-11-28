@@ -40,8 +40,35 @@ exports.loginPost = async (req, res) => {
 
 exports.adatbazisIndex = async (req, res) => {
     try {
-        const users = await User.find({}, "-password").lean();
-        res.render("adatbazis", { users });
+        const db = mongoose.connection.db;
+
+        const [pizzakRaw, kategoriakRaw, rendelesek] = await Promise.all([
+            db.collection("pizzak").find({}).toArray(),
+            db.collection("kategoria").find({}).toArray(),
+            db.collection("rendeles").find({}).toArray()
+        ]);
+
+        // Kategória ára
+        const arMap = new Map();
+        kategoriakRaw.forEach(kat => {
+            const katNev = (kat.nev || kat.kategorianev || kat.kategoria || "").toString().trim().toLowerCase();
+            if (katNev) {
+                arMap.set(katNev, kat.ar);
+            }
+        });
+
+        // Pizzák összekapcsolása a kategória árával
+        const pizzak = pizzakRaw.map(pizza => {
+            const katNev = (pizza.kategorianev || pizza.kategoria || "").toString().trim();
+            const ar = arMap.get(katNev.toLowerCase());
+            return {
+                nev: pizza.nev,
+                kategoria: katNev,
+                ar: ar !== undefined ? ar : "Nincs megadva"
+            };
+        });
+
+        res.render("adatbazis", { pizzak, rendelesek });
     } catch (err) {
         console.error("Adatbázis lekérdezési hiba:", err);
         res.status(500).send("Internal Server Error");
