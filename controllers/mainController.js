@@ -37,6 +37,17 @@ exports.loginPost = async (req, res) => {
         res.redirect("/user");
     }
 };
+
+exports.adatbazisIndex = async (req, res) => {
+    try {
+        const users = await User.find({}, "-password").lean();
+        res.render("adatbazis", { users });
+    } catch (err) {
+        console.error("Adatbázis lekérdezési hiba:", err);
+        res.status(500).send("Internal Server Error");
+    }
+};
+
 exports.logout = (req, res) => {
     req.session.destroy(() => { res.redirect("/"); });
 };
