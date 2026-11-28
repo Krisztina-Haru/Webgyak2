@@ -2,7 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const session = require("express-session");
-const { MongoStore } = require("connect-mongo");
+const MongoStore = require("connect-mongo");
 
 const app = express();
 
@@ -20,7 +20,7 @@ app.use(express.static("public"));
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "titkos-kulcs-cserele-kotelezo",
+    secret: process.env.SESSION_SECRET || "titkos-kulcs-csereles-kotelezo",
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
