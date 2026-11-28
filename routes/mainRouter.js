@@ -18,7 +18,13 @@ router.post("/login", controller.loginPost);
 router.get("/logout", controller.logout);
 router.get("/user", isLoggedIn, controller.userIndex);
 router.get("/admin", isAdmin, controller.adminIndex);
+
 //ADATBÁZIS AAAH
 router.get("/adatbazis", controller.adatbazisIndex);
+
+//KAPCSOLAT
+router.get("/kapcsolat", controller.kapcsolatGet);
+router.post("/kapcsolat", controller.kapcsolatPost);
+router.get("/uzenetek", isLoggedIn, controller.uzenetekIndex);
 
 module.exports = router;
