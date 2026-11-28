@@ -25,7 +25,11 @@
 
         <div class="box" style="padding: 1.5em; margin-bottom: 2em;">
             <div style="position: relative; width: 100%; min-height: 320px;">
-                <canvas id="pizzaChart"></canvas>
+                <canvas
+                    id="pizzaChart"
+                    data-labels='<%- JSON.stringify(labels || []) %>'
+                    data-values='<%- JSON.stringify(values || []) %>'
+                ></canvas>
             </div>
         </div>
 
@@ -71,8 +75,16 @@
         const ctx = document.getElementById("pizzaChart");
         if (!ctx) return;
 
-        const labels = '<%- JSON.stringify(labels || []) %>';
-        const values = '<%- JSON.stringify(values || []) %>';
+        let labels = [];
+        let values = [];
+
+        try {
+            labels = JSON.parse(ctx.dataset.labels || "[]");
+            values = JSON.parse(ctx.dataset.values || "[]");
+        } catch (err) {
+            console.error("Diagram adatok beolvasási hiba:", err);
+            return;
+        }
 
         const palette = [
             "rgba(185, 43, 39, 0.82)",
