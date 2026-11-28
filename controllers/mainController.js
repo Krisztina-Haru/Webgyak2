@@ -144,6 +144,45 @@ exports.uzenetekIndex = async (req, res) => {
     }
 };
 
+exports.diagramIndex = async (req, res) => {
+    try {
+        const db = mongoose.connection.db;
+        if (!db) {
+            throw new Error("Nincs aktív MongoDB kapcsolat.");
+        }
+
+        const rendelesek = await db.collection("rendelesek").find({}).toArray();
+
+        // Pizza neve -> összes rendelt darabszám
+        const darabMap = new Map();
+        for (const r of rendelesek) {
+            const pizzaNev = r?.pizzanev ? String(r.pizzanev).trim() : "Ismeretlen";
+            const dbSzam = Number(r?.darab) || 0;
+            darabMap.set(pizzaNev, (darabMap.get(pizzaNev) || 0) + dbSzam);
+        }
+
+        // Darabszám szerint csökkenő sorrendben rendezve
+        const chartRows = Array.from(darabMap.entries())
+            .map(([nev, darab]) => ({ nev, darab }))
+            .sort((a, b) => b.darab - a.darab);
+
+        const labels = chartRows.map((item) => item.nev);
+        const values = chartRows.map((item) => item.darab);
+        const osszesDarab = values.reduce((acc, n) => acc + n, 0);
+
+        res.render("diagram", {
+            labels,
+            values,
+            chartRows,
+            osszesDarab,
+            rendelesDb: rendelesek.length
+        });
+    } catch (err) {
+        console.error("Diagram lekérdezési hiba:", err);
+        res.status(500).send("Internal Server Error");
+    }
+};
+
 exports.logout = (req, res) => {
     req.session.destroy(() => { res.redirect("/"); });
 };
