@@ -8,4 +8,4 @@ app.listen(4000, () => {
     console.log("A szerver elindult a 4000-es porton.");
 });
 */
-//Adatok kommentelve, hogy ne zavarjon
+//Teszt adatok mert a git gonosz volt
