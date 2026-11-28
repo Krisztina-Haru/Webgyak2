@@ -1,30 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Net Pizzéria — Felhasználói felület</title>
 </head>
-<body>
+<body class="is-preload">
+<div id="wrapper">
     <%- include("partials/header") %>
 
-<section class="post">
-    <header class="major">
-        <h2>Felhasználói fiók</h2>
-        <p>Bejelentkezve: <strong><%= user ? user.username : "" %></strong></p>
-    </header>
+    <div id="main">
+        <article class="post">
+            <header class="major">
+                <span class="date">Felhasználói fiók</span>
+                <h2>Üdvözlünk<%= typeof user !== "undefined" && user && user.username ? ", " + user.username : "" %>!</h2>
+                <p>Itt éred el a kínálatot, az adatbázis nézetet és a fiókod műveleteit.</p>
+            </header>
 
-    <% if (typeof message !== "undefined" && message) { %>
-        <div class="box">
-            <p><%= message %></p>
-        </div>
-    <% } %>
+            <div class="row gtr-50 gtr-uniform" style="margin-bottom: 2em;">
+                <div class="col-6 col-12-small">
+                    <div class="box" style="height: 100%;">
+                        <h3>Pizzák és rendelések</h3>
+                        <p>Nézd meg a pizzák kategóriáit, árait és a rendelési listát.</p>
+                        <ul class="actions">
+                            <li><a href="/adatbazis" class="button primary">Adatbázis</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-6 col-12-small">
+                    <div class="box" style="height: 100%;">
+                        <h3>Főoldal</h3>
+                        <p>Térj vissza a kezdőoldalra a főbb információkért.</p>
+                        <ul class="actions">
+                            <li><a href="/" class="button">Főoldal</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
-    <ul class="actions">
-        <li><a href="/uzenetek" class="button primary">Üzenetek</a></li>
-        <li><a href="/kapcsolat" class="button">Kapcsolat</a></li>
-        <li><a href="/" class="button">Főoldal</a></li>
-    </ul>
-</section>
+            <ul class="actions special">
+                <li><a href="/logout" class="button large">Kijelentkezés</a></li>
+            </ul>
+        </article>
+    </div>
 
-<%- include("partials/footer") %>
+    <%- include("partials/footer") %>
+</div>
 </body>
 </html>

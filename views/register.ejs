@@ -1,35 +1,48 @@
-<%- include("partials/header") %>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Net Pizzéria — Regisztráció</title>
+</head>
+<body class="is-preload">
+<div id="wrapper">
+    <%- include("partials/header") %>
 
-<section class="post">
-    <header class="major">
-        <h2>Regisztráció</h2>
-        <p>Hozz létre új felhasználói fiókot.</p>
-    </header>
+    <div id="main">
+        <article class="post">
+            <header class="major">
+                <span class="date">Fiók</span>
+                <h2>Regisztráció</h2>
+                <p>Hozz létre új fiókot a Net Pizzéria felületén.</p>
+            </header>
 
-    <% if (typeof message !== "undefined" && message) { %>
-        <div class="box">
-            <p><%= message %></p>
-        </div>
-    <% } %>
+            <% if (typeof message !== "undefined" && message) { %>
+                <div class="box">
+                    <p style="margin-bottom: 0;"><strong><%= message %></strong></p>
+                </div>
+            <% } %>
 
-    <form method="POST" action="/register">
-        <div class="row gtr-uniform">
-            <div class="col-6 col-12-xsmall">
-                <label for="username">Felhasználónév</label>
-                <input type="text" name="username" id="username" placeholder="Felhasználónév" required />
-            </div>
-            <div class="col-6 col-12-xsmall">
-                <label for="password">Jelszó</label>
-                <input type="password" name="password" id="password" placeholder="Jelszó" required />
-            </div>
-            <div class="col-12">
-                <ul class="actions">
-                    <li><input type="submit" value="Regisztráció" class="primary" /></li>
-                    <li><a href="/login" class="button">Már van fiókom (Belépés)</a></li>
+            <form method="POST" action="/register">
+                <div class="fields">
+                    <div class="field">
+                        <label for="username">Felhasználónév</label>
+                        <input type="text" name="username" id="username" placeholder="Válassz felhasználónevet" required />
+                    </div>
+                    <div class="field">
+                        <label for="password">Jelszó</label>
+                        <input type="password" name="password" id="password" placeholder="Válassz jelszót" required />
+                    </div>
+                </div>
+                <ul class="actions special">
+                    <li><button type="submit" class="button primary large">Regisztrálás</button></li>
+                    <li><a href="/login" class="button large">Van már fiókom</a></li>
                 </ul>
-            </div>
-        </div>
-    </form>
-</section>
+            </form>
+        </article>
+    </div>
 
-<%- include("partials/footer") %>
+    <%- include("partials/footer") %>
+</div>
+</body>
+</html>
