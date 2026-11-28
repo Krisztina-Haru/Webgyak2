@@ -9,13 +9,16 @@
     <div class="table-wrapper">
         <table>
             <thead>
-                <tr><th>Név</th><th>Leírás</th></tr>
+                <tr>
+                    <th>Név</th>
+                    <th>Ár</th>
+                </tr>
             </thead>
             <tbody>
-                <% kategoria.forEach(k => { %>
+                <% kategoriak.forEach(k => { %>
                     <tr>
                         <td><%= k.nev %></td>
-                        <td><%= k.leiras || "-" %></td>
+                        <td><%= k.ar %> Ft</td>
                     </tr>
                 <% }) %>
             </tbody>
@@ -26,13 +29,17 @@
     <div class="table-wrapper">
         <table>
             <thead>
-                <tr><th>Név</th><th>Kategória</th><th>Vegetáriánus</th></tr>
+                <tr>
+                    <th>Név</th>
+                    <th>Kategória</th>
+                    <th>Vegetáriánus</th>
+                </tr>
             </thead>
             <tbody>
                 <% pizzak.forEach(p => { %>
                     <tr>
                         <td><%= p.nev %></td>
-                        <td><%= p.kategorianev || "-" %></td>
+                        <td><%= p.kategorianev %></td>
                         <td><%= p.vegetarianus ? "Igen" : "Nem" %></td>
                     </tr>
                 <% }) %>
@@ -44,12 +51,20 @@
     <div class="table-wrapper">
         <table>
             <thead>
-                <tr><th>Adatok</th></tr>
+                <tr>
+                    <th>Pizza név</th>
+                    <th>Darab</th>
+                    <th>Felvétel</th>
+                    <th>Kiszállítás</th>
+                </tr>
             </thead>
             <tbody>
                 <% rendelesek.forEach(r => { %>
                     <tr>
-                        <td><%= JSON.stringify(r) %></td>
+                        <td><%= r.pizzanev %></td>
+                        <td><%= r.darab %></td>
+                        <td><%= r.felvetel %></td>
+                        <td><%= r.kiszallitas %></td>
                     </tr>
                 <% }) %>
             </tbody>
