@@ -77,6 +77,73 @@ exports.adatbazisIndex = async (req, res) => {
     }
 };
 
+const Message = require("../models/Message");
+
+exports.kapcsolatGet = (req, res) => {
+    const error = req.session.contactError || null;
+    const success = req.session.contactSuccess || null;
+    const formData = req.session.contactFormData || {};
+
+    delete req.session.contactError;
+    delete req.session.contactSuccess;
+    delete req.session.contactFormData;
+
+    res.render("kapcsolat", { error, success, formData });
+};
+
+exports.kapcsolatPost = async (req, res) => {
+    const name = (req.body.name || "").trim();
+    const email = (req.body.email || "").trim();
+    const subject = (req.body.subject || "").trim();
+    const message = (req.body.message || "").trim();
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const errors = [];
+
+    if (!name || name.length < 2 || name.length > 80) {
+        errors.push("A név megadása kötelező (2–80 karakter).");
+    }
+    if (!email || !emailRegex.test(email) || email.length > 120) {
+        errors.push("Kérlek, adj meg egy érvényes e-mail címet.");
+    }
+    if (!subject || subject.length < 2 || subject.length > 120) {
+        errors.push("A tárgy megadása kötelező (2–120 karakter).");
+    }
+    if (!message || message.length < 5 || message.length > 2000) {
+        errors.push("Az üzenet megadása kötelező (legalább 5 karakter).");
+    }
+
+    if (errors.length > 0) {
+        req.session.contactError = errors.join(" ");
+        req.session.contactFormData = { name, email, subject, message };
+        return res.redirect("/kapcsolat");
+    }
+
+    try {
+        await Message.create({ name, email, subject, message });
+        req.session.contactSuccess = "Köszönjük! Az üzeneted sikeresen elküldtük és elmentettük.";
+        return res.redirect("/kapcsolat");
+    } catch (err) {
+        console.error("Üzenet mentési hiba:", err);
+        req.session.contactError = "Hiba történt az üzenet mentése közben. Próbáld újra később!";
+        req.session.contactFormData = { name, email, subject, message };
+        return res.redirect("/kapcsolat");
+    }
+};
+
+exports.uzenetekIndex = async (req, res) => {
+    try {
+        const uzenetek = await Message.find({})
+            .sort({ createdAt: -1, _id: -1 })
+            .lean();
+
+        res.render("uzenetek", { uzenetek });
+    } catch (err) {
+        console.error("Üzenetek lekérdezési hiba:", err);
+        res.status(500).send("Internal Server Error");
+    }
+};
+
 exports.logout = (req, res) => {
     req.session.destroy(() => { res.redirect("/"); });
 };
