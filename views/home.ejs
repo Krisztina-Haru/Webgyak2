@@ -1,11 +1,52 @@
-<%- include("partials/header") %>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>Net Pizzéria — Főoldal</title>
+</head>
+<body class="is-preload">
+<div id="wrapper">
+    <%- include("partials/header") %>
 
-<article class="post featured">
-    <header class="major">
-        <h1>Net Pizzéria</h1>
-        <p>Frissen sülő pizzák, kategóriák és rendelések az adatbázisból.</p>
-    </header>
-    <p>Üdvözlünk a Net Pizzéria webalkalmazásában! Böngészd frissen sülő kínálatunkat és akciókat!</p>
-</article>
+    <div id="main">
+        <article class="post featured">
+            <header class="major">
+                <span class="date">Net Pizzéria</span>
+                <h2>Friss pizzák,<br />gyors kiszállítás</h2>
+                <p>Böngészd a kínálatot és a kategória szerinti árakat az adatbázisban, vagy lépj be a fiókodba.</p>
+            </header>
 
-<%- include("partials/footer") %>
+            <ul class="actions special">
+                <li><a href="/adatbazis" class="button large primary">Adatbázis megtekintése</a></li>
+                <li><a href="/login" class="button large">Bejelentkezés</a></li>
+            </ul>
+        </article>
+
+        <section class="posts">
+            <article>
+                <header>
+                    <h2><a href="/adatbazis">Pizzák és árak</a></h2>
+                </header>
+                <p>Kategória alapú árazás, vegetáriánus jelölés és az aktuális rendelések áttekintése egy helyen.</p>
+                <ul class="actions special">
+                    <li><a href="/adatbazis" class="button">Megnyitás</a></li>
+                </ul>
+            </article>
+
+            <article>
+                <header>
+                    <h2><a href="/register">Fiók létrehozása</a></h2>
+                </header>
+                <p>Regisztrálj új felhasználói fiókot, vagy jelentkezz be a meglévő adataiddal a saját felületedhez.</p>
+                <ul class="actions special">
+                    <li><a href="/register" class="button">Regisztráció</a></li>
+                </ul>
+            </article>
+        </section>
+    </div>
+
+    <%- include("partials/footer") %>
+</div>
+</body>
+</html>
