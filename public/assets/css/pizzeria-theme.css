@@ -1,0 +1,119 @@
+/* Net Pizzéria — Massively színpaletta */
+:root {
+    --pizza-red: #b92b27;        /* paradicsom / kemence vörös */
+    --pizza-red-dark: #8e1d1a;   /* sötétebb hover vörös */
+    --pizza-cream: #fffaf3;      /* meleg tészta / krém háttér */
+    --pizza-surface: #ffffff;    /* kártyák / táblázatok felülete */
+    --pizza-ink: #231f20;        /* sötét szöveg */
+    --pizza-muted: #6e6259;      /* másodlagos szöveg */
+    --pizza-green: #2e7d32;      /* bazsalikom / vega kiemelés */
+    --pizza-border: #eadfd3;     /* finom meleg szegély */
+}
+
+/* Háttér és alap szövegszínek */
+#wrapper {
+    background-color: var(--pizza-cream);
+    color: var(--pizza-ink);
+}
+
+#main {
+    background-color: var(--pizza-surface);
+    border-top: 4px solid var(--pizza-red);
+}
+
+#main > .post,
+#main > .posts > * {
+    border-color: var(--pizza-border);
+}
+
+h1, h2, h3, h4, h5, h6,
+.major h2,
+strong,
+b {
+    color: var(--pizza-ink);
+}
+
+p,
+.major p,
+span.date {
+    color: var(--pizza-muted);
+}
+
+a {
+    color: var(--pizza-red);
+    border-bottom-color: rgba(185, 43, 39, 0.35);
+}
+
+a:hover {
+    color: var(--pizza-red-dark);
+    border-bottom-color: transparent;
+}
+
+/* Gombok */
+input[type="submit"].primary,
+input[type="reset"].primary,
+input[type="button"].primary,
+button.primary,
+.button.primary {
+    background-color: var(--pizza-red) !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+input[type="submit"].primary:hover,
+input[type="reset"].primary:hover,
+input[type="button"].primary:hover,
+button.primary:hover,
+.button.primary:hover {
+    background-color: var(--pizza-red-dark) !important;
+}
+
+.button:hover,
+button:hover {
+    border-color: var(--pizza-red) !important;
+    color: var(--pizza-red) !important;
+}
+
+/* Dobozok, űrlapok és táblázatok */
+.box {
+    background-color: var(--pizza-cream);
+    border-color: var(--pizza-border);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select,
+textarea {
+    background-color: var(--pizza-cream);
+    border-color: var(--pizza-border);
+    color: var(--pizza-ink);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--pizza-red);
+    box-shadow: 0 0 0 1px var(--pizza-red);
+}
+
+table th {
+    color: var(--pizza-ink);
+    border-bottom-color: var(--pizza-border);
+}
+
+table td {
+    border-bottom-color: var(--pizza-border);
+}
+
+table.alt tbody tr:nth-child(2n + 1) {
+    background-color: var(--pizza-cream);
+}
+
+/* Vega jelvény zölddel */
+.vega-badge {
+    background-color: var(--pizza-green) !important;
+    color: #ffffff !important;
+}
