@@ -20,6 +20,8 @@
         <li><a href="/">Főoldal</a></li>
         <li><a href="/adatbazis">Adatbázis</a></li>
         <li><a href="/kapcsolat">Kapcsolat</a></li>
+        <% if (typeof user !== "undefined" && user) { %> <li><a href="/uzenetek">Üzenetek</a></li>
+        <% } %>
 
         <% if (user) { %>
             <li><a href="/diagram">Diagram</a></li>
