@@ -1,0 +1,59 @@
+<%- include("partials/header") %>
+
+<div id="main">
+    <article class="post">
+        <header class="major">
+            <span class="date">Beérkezett üzenetek</span>
+            <h2>Üzenetek</h2>
+            <p>A legfrissebb üzenetek vannak elöl (összesen: <strong><%= uzenetek ? uzenetek.length : 0 %></strong>).</p>
+        </header>
+
+        <div class="table-wrapper">
+            <table class="alt">
+                <thead>
+                    <tr>
+                        <th>Küldés ideje</th>
+                        <th>Név</th>
+                        <th>E-mail</th>
+                        <th>Tárgy</th>
+                        <th>Üzenet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (uzenetek && uzenetek.length > 0) { %>
+                        <% uzenetek.forEach(item => { %>
+                            <tr>
+                                <td>
+                                    <%= item.createdAt
+                                        ? new Date(item.createdAt).toLocaleString("hu-HU", {
+                                            year: "numeric",
+                                            month: "2-digit",
+                                            day: "2-digit",
+                                            hour: "2-digit",
+                                            minute: "2-digit"
+                                        })
+                                        : "-" %>
+                                </td>
+                                <td><strong><%= item.name %></strong></td>
+                                <td><%= item.email %></td>
+                                <td><%= item.subject %></td>
+                                <td><%= item.message %></td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5">Még nincs beérkezett üzenet az adatbázisban.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="actions special" style="margin-top: 2em;">
+            <li><a href="/kapcsolat" class="button primary">Új üzenet írása</a></li>
+            <li><a href="/" class="button">Főoldal</a></li>
+        </ul>
+    </article>
+</div>
+
+<%- include("partials/footer") %>
