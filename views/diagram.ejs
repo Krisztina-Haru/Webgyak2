@@ -1,0 +1,124 @@
+<%- include("partials/header") %>
+
+<div id="main">
+    <article class="post">
+        <header class="major">
+            <span class="date">Statisztika</span>
+            <h2>Rendelési diagram</h2>
+            <p>A <code>rendelesek</code> adatbázis adatai alapján — pizzánként összesített darabszámok.</p>
+        </header>
+
+        <div class="row gtr-50 gtr-uniform" style="margin-bottom: 2em;">
+            <div class="col-6 col-12-small">
+                <div class="box" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="margin-bottom: 0.25em;"><%= osszesDarab %> db</h3>
+                    <span>Összes rendelt pizza</span>
+                </div>
+            </div>
+            <div class="col-6 col-12-small">
+                <div class="box" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="margin-bottom: 0.25em;"><%= rendelesDb %></h3>
+                    <span>Rendelési tétel</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="box" style="padding: 1.5em; margin-bottom: 2em;">
+            <div style="position: relative; width: 100%; min-height: 320px;">
+                <canvas id="pizzaChart"></canvas>
+            </div>
+        </div>
+
+        <header>
+            <h3>Részletes bontás</h3>
+        </header>
+
+        <div class="table-wrapper">
+            <table class="alt">
+                <thead>
+                    <tr>
+                        <th>Pizza neve</th>
+                        <th>Összes darab</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (chartRows && chartRows.length > 0) { %>
+                        <% chartRows.forEach(row => { %>
+                            <tr>
+                                <td><strong><%= row.nev %></strong></td>
+                                <td><%= row.darab %> db</td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="2">Nincs megjeleníthető rendelési adat a diagramhoz.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="actions special" style="margin-top: 2em;">
+            <li><a href="/adatbazis" class="button primary">Adatbázis</a></li>
+            <li><a href="/" class="button">Főoldal</a></li>
+        </ul>
+    </article>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    (function () {
+        const ctx = document.getElementById("pizzaChart");
+        if (!ctx) return;
+
+        const labels = <%- JSON.stringify(labels || []) %>;
+        const values = <%- JSON.stringify(values || []) %>;
+
+        const palette = [
+            "rgba(185, 43, 39, 0.82)",
+            "rgba(46, 125, 50, 0.82)",
+            "rgba(217, 119, 6, 0.82)",
+            "rgba(35, 31, 32, 0.78)",
+            "rgba(142, 29, 26, 0.82)",
+            "rgba(77, 124, 15, 0.82)"
+        ];
+
+        const borderPalette = palette.map((c) => c.replace("0.82", "1").replace("0.78", "1"));
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Rendelt darabszám (db)",
+                        data: values,
+                        backgroundColor: labels.map((_, i) => palette[i % palette.length]),
+                        borderColor: labels.map((_, i) => borderPalette[i % borderPalette.length]),
+                        borderWidth: 1.5,
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+    })();
+</script>
+
+<%- include("partials/footer") %>
