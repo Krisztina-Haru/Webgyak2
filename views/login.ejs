@@ -1,0 +1,35 @@
+<%- include("partials/header") %>
+
+<section class="post">
+    <header class="major">
+        <h2>Bejelentkezés</h2>
+        <p>Lépj be a fiókodba az üzenetek megtekintéséhez vagy az admin felület eléréséhez.</p>
+    </header>
+
+    <% if (typeof message !== "undefined" && message) { %>
+        <div class="box">
+            <p><%= message %></p>
+        </div>
+    <% } %>
+
+    <form method="POST" action="/login">
+        <div class="row gtr-uniform">
+            <div class="col-6 col-12-xsmall">
+                <label for="username">Felhasználónév</label>
+                <input type="text" name="username" id="username" placeholder="Felhasználónév" required />
+            </div>
+            <div class="col-6 col-12-xsmall">
+                <label for="password">Jelszó</label>
+                <input type="password" name="password" id="password" placeholder="Jelszó" required />
+            </div>
+            <div class="col-12">
+                <ul class="actions">
+                    <li><input type="submit" value="Belépés" class="primary" /></li>
+                    <li><a href="/register" class="button">Regisztráció</a></li>
+                </ul>
+            </div>
+        </div>
+    </form>
+</section>
+
+<%- include("partials/footer") %>
