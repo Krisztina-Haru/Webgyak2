@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8" />
+    <title>Adatbázis</title>
+</head>
+<body>
+<%- include("partials/header") %>
+
+<section class="post">
+    <header class="major">
+        <h2>Adatbázis tartalma</h2>
+        <p>Összes bejegyzés: <strong><%= users ? users.length : 0 %></strong></p>
+    </header>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Felhasználónév</th>
+                    <th>Szerepkör</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (users && users.length > 0) { %>
+                    <% users.forEach(item => { %>
+                        <tr>
+                            <td><%= item._id %></td>
+                            <td><%= item.username %></td>
+                            <td><%= item.role %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="3">Nincs megjeleníthető adat az adatbázisban.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <ul class="actions">
+        <li><a href="/" class="button">Főoldal</a></li>
+    </ul>
+</section>
+
+<%- include("partials/footer") %>
+</body>
+</html>
