@@ -18,5 +18,7 @@ router.post("/login", controller.loginPost);
 router.get("/logout", controller.logout);
 router.get("/user", isLoggedIn, controller.userIndex);
 router.get("/admin", isAdmin, controller.adminIndex);
+//ADATBÁZIS AAAH
 router.get("/adatbazis", isLoggedIn, controller.adatbazisIndex);
+
 module.exports = router;
