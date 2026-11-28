@@ -27,4 +27,7 @@ router.get("/kapcsolat", controller.kapcsolatGet);
 router.post("/kapcsolat", controller.kapcsolatPost);
 router.get("/uzenetek", isLoggedIn, controller.uzenetekIndex);
 
+//DIAGRAM
+router.get("/diagram", controller.diagramIndex);
+
 module.exports = router;
