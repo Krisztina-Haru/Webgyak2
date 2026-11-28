@@ -2,7 +2,7 @@
 :root {
     --pizza-red: #b92b27;        /* paradicsom / kemence vörös */
     --pizza-red-dark: #8e1d1a;   /* sötétebb hover vörös */
-    --pizza-cream: #fff3e2;      /* meleg tészta / krém háttér */
+    --pizza-cream: #fffaf3;      /* meleg tészta / krém háttér */
     --pizza-surface: #ffffff;    /* kártyák / táblázatok felülete */
     --pizza-ink: #231f20;        /* sötét szöveg */
     --pizza-muted: #6e6259;      /* másodlagos szöveg */
@@ -116,4 +116,45 @@ table.alt tbody tr:nth-child(2n + 1) {
 .vega-badge {
     background-color: var(--pizza-green) !important;
     color: #ffffff !important;
+}
+
+/* NET PIZZÉRIA logó (#header .logo) */
+#header .logo {
+    color: var(--pizza-red) !important;
+    border-color: var(--pizza-red) !important;
+}
+
+#header .logo:hover {
+    color: var(--pizza-red-dark) !important;
+    border-color: var(--pizza-red-dark) !important;
+}
+
+/* Jobb felső MENU gomb (#navPanelToggle / #header a[href="#navPanel"]) */
+#navPanelToggle,
+a[href="#navPanel"] {
+    color: var(--pizza-ink) !important;
+    background-color: rgba(255, 250, 243, 0.9) !important;
+    border: 1px solid var(--pizza-border) !important;
+    border-radius: 4px;
+}
+
+#navPanelToggle:hover,
+a[href="#navPanel"]:hover {
+    color: var(--pizza-red) !important;
+    border-color: var(--pizza-red) !important;
+}
+
+/* Kinyitott mobil menü panel (#navPanel) */
+#navPanel {
+    background-color: var(--pizza-ink) !important;
+    color: var(--pizza-cream) !important;
+}
+
+#navPanel a {
+    color: var(--pizza-cream) !important;
+    border-top-color: rgba(255, 250, 243, 0.12) !important;
+}
+
+#navPanel a:hover {
+    color: #ff7b72 !important;
 }
