@@ -23,7 +23,7 @@ exports.loginGet = (req, res) => { res.render("login"); };
 exports.loginPost = async (req, res) => {
     const user = await User.findOne({ username: req.body.username });
     if (!user) {
-        req.session.message = "Login failed!";
+        req.session.message = "Sikertelen bejelentkezés!";
         return res.redirect("/login");
     }
     const ok = await bcrypt.compare(req.body.password, user.password);
